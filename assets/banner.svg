@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="320" viewBox="0 0 1200 320" role="img" aria-label="prompt-shield banner">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0F0B1E"/>
+      <stop offset="55%" stop-color="#1E1338"/>
+      <stop offset="100%" stop-color="#0B2239"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#F43F5E"/>
+      <stop offset="100%" stop-color="#38BDF8"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="320" rx="20" fill="url(#bg)"/>
+  <circle cx="1070" cy="70" r="145" fill="#F43F5E" fill-opacity="0.1"/>
+  <circle cx="130" cy="280" r="120" fill="#38BDF8" fill-opacity="0.08"/>
+  <g transform="translate(86, 86)">
+    <rect x="0" y="0" width="136" height="136" rx="28" fill="#17122B" stroke="#F43F5E" stroke-opacity="0.55" stroke-width="2"/>
+    <path d="M68 26 L106 42 V72 C106 96 89 112 68 118 C47 112 30 96 30 72 V42 Z" fill="none" stroke="#38BDF8" stroke-width="5"/>
+    <path d="M52 70 L64 82 L86 56" fill="none" stroke="#34D399" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <text x="260" y="136" fill="#F8FAFC" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="54" font-weight="800">
+    prompt-shield
+  </text>
+  <rect x="260" y="152" width="380" height="4" rx="2" fill="url(#accent)"/>
+  <text x="260" y="190" fill="#CBD5E1" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="22">
+    Zero-dependency AI security guardrail for LLMs &amp; autonomous coding agents
+  </text>
+  <g transform="translate(260, 220)" font-family="monospace" font-size="15" font-weight="600">
+    <rect x="0" y="0" width="184" height="34" rx="17" fill="#1E293B" stroke="#F43F5E" stroke-opacity="0.5"/>
+    <text x="92" y="22" text-anchor="middle" fill="#FDA4AF">Prompt Injection</text>
+    <rect x="198" y="0" width="154" height="34" rx="17" fill="#1E293B" stroke="#38BDF8" stroke-opacity="0.5"/>
+    <text x="275" y="22" text-anchor="middle" fill="#7DD3FC">PII Redaction</text>
+    <rect x="366" y="0" width="166" height="34" rx="17" fill="#1E293B" stroke="#34D399" stroke-opacity="0.5"/>
+    <text x="449" y="22" text-anchor="middle" fill="#6EE7B7">Agent Cmd Guard</text>
+  </g>
+</svg>
