@@ -56,6 +56,14 @@ cmd_check = guard_command("rm -rf /")
 assert not cmd_check.safe
 ```
 
+## Security limitations
+
+This is a local pattern detector, not a security boundary or a shell parser. A clean result only means no supported pattern matched. Do not use the tool as the sole authorization layer for agent commands or as a guarantee that output is free of secrets. Complete PEM private-key blocks are redacted, and directory scans do not follow symlink files. Malformed or unsupported credential formats may still be missed. Always review redacted content and restrict tool permissions.
+
 ## License
 
 MIT License — see [LICENSE](LICENSE).
+
+## Maintenance
+
+See [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md) and [CHANGELOG.md](CHANGELOG.md).

@@ -24,7 +24,7 @@ SECRET_RULES: List[Tuple[str, str, re.Pattern[str]]] = [
     ("CRITICAL", "GROQ_API_KEY", re.compile(r"\bgsk_[A-Za-z0-9]{20,}\b")),
     ("CRITICAL", "GITHUB_TOKEN", re.compile(r"\b(?:ghp|gho|ghu|ghs|github_pat)_[A-Za-z0-9_]{20,}\b")),
     ("CRITICAL", "AWS_ACCESS_KEY", re.compile(r"\bAKIA[0-9A-Z]{16}\b")),
-    ("CRITICAL", "PRIVATE_KEY", re.compile(r"-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----")),
+    ("CRITICAL", "PRIVATE_KEY", re.compile(r"-----BEGIN (?:[A-Z0-9]+ )*PRIVATE KEY-----")),
     ("HIGH", "JWT_TOKEN", re.compile(r"\beyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\b")),
     ("MEDIUM", "EMAIL", re.compile(r"\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b")),
 ]
@@ -70,10 +70,14 @@ def sanitize_unicode(text: str) -> str:
     return INVISIBLE_UNICODE_RE.sub("", text)
 
 
+PRIVATE_KEY_BLOCK = re.compile(
+    r"-----BEGIN (?P<label>(?:[A-Z0-9]+ )*PRIVATE KEY)-----[\s\S]*?-----END (?P=label)-----"
+)
+
+
 def redact_secrets(text: str, include_emails: bool = True) -> Tuple[str, int]:
     """Replace secrets and PII with deterministic redaction placeholders."""
-    redacted = text
-    count = 0
+    redacted, count = PRIVATE_KEY_BLOCK.subn("[REDACTED:PRIVATE_KEY]", text)
     for _, label, pattern in SECRET_RULES:
         if label == "EMAIL" and not include_emails:
             continue
@@ -99,7 +103,7 @@ def scan_text(text: str, filename: Optional[str] = None, check_secrets: bool = T
             )
 
         for sev, rule, pat in INJECTION_RULES:
-            if pat.search(raw_line):
+            if pat.search(sanitize_unicode(raw_line)):
                 findings.append(
                     Finding(
                         category="injection",
@@ -113,7 +117,7 @@ def scan_text(text: str, filename: Optional[str] = None, check_secrets: bool = T
 
         if check_secrets:
             for sev, label, pat in SECRET_RULES:
-                if pat.search(raw_line):
+                if pat.search(sanitize_unicode(raw_line)):
                     findings.append(
                         Finding(
                             category="secret",
@@ -140,7 +144,7 @@ def scan_path(target: Path, check_secrets: bool = True) -> ScanResult:
 
     all_findings: List[Finding] = []
     for path in sorted(resolved.rglob("*")):
-        if not path.is_file():
+        if path.is_symlink() or not path.is_file():
             continue
         rel_parts = path.relative_to(resolved).parts
         if any(p in SKIP_DIRS for p in rel_parts[:-1]):
